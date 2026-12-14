@@ -32,7 +32,7 @@ def test_create_file():
                                 "filename": "image.jpg",
                                 "directory": "courses"},
                              files={
-                                 "upload_file": open('./testdata/files/image.jpg', 'rb')
+                                 "upload_file": open('./testdata/files/image.png', 'rb')
                                     },
                              headers=create_file_header
                              )

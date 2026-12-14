@@ -7,7 +7,7 @@ from fixtures.users import UserFixture
 
 
 class ExerciseFixture(BaseModel):
-    requests: CreateExerciseRequestSchema
+    request: CreateExerciseRequestSchema
     response: CreateExerciseResponseSchema
 
 

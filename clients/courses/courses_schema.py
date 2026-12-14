@@ -4,7 +4,8 @@ from clients.files.files_schema import FileSchema
 from clients.users.users_schema import UserSchema
 from tools.fakers import fake
 
-class Course(BaseModel):
+
+class CourseSchema(BaseModel):
     """
     Описание структуры курса.
     """
@@ -48,7 +49,7 @@ class CreateCourseResponseSchema(BaseModel):
     """
     Описание структуры ответа создания курса.
     """
-    course: Course
+    course: CourseSchema
 
 
 class UpdateCourseRequestSchema(BaseModel):
@@ -57,8 +58,21 @@ class UpdateCourseRequestSchema(BaseModel):
     """
     model_config = ConfigDict(populate_by_name=True)
 
-    title: str | None
-    max_score: int | None = Field(alias='maxScore')
-    min_score: int | None = Field(alias='minScore')
-    description: str | None
-    estimatedTime: str | None = Field(alias='estimatedTime')
+    title: str | None = None
+    max_score: int | None = Field(default=None, alias='maxScore')
+    min_score: int | None = Field(default=None, alias='minScore')
+    description: str | None = None
+    estimated_time: str | None = Field(default=None, alias='estimatedTime')
+
+class UpdateCourseResponseSchema(BaseModel):
+    """
+    Описание структуры ответа обновления курса.
+    """
+    course: CourseSchema
+
+
+class GetCoursesResponseSchema(BaseModel):
+    """
+    Описание структуры ответа на получение списка курсов.
+    """
+    courses: list[CourseSchema]

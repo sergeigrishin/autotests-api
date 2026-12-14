@@ -23,7 +23,7 @@ courses_client = get_courses_client(authentication_user)
 create_file_request = CreateFileRequestSchema(
     filename="image.jpg",
     directory="courses",
-    upload_file="./testdata/files/image.jpg"
+    upload_file="./testdata/files/image.png"
 )
 
 create_file_response = files_client.create_file(create_file_request)
