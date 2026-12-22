@@ -14,6 +14,7 @@ from tools.assertions.errors import ValidationErrorResponseSchema
 from tools.assertions.errors import assert_file_not_found_response
 from tools.allure.tags import AllureTag
 from allure_commons.types import Severity
+from config import settings
 
 
 @pytest.mark.files
@@ -33,6 +34,7 @@ class TestFiles:
 
         validate_json_schema(response.json(), response_data.model_json_schema())
 
+
     @allure.tag(AllureTag.GET_ENTITY)
     @allure.title("Get file")
     @allure.severity(Severity.BLOCKER)
@@ -49,7 +51,7 @@ class TestFiles:
     @allure.title("Create file with empty filename")
     @allure.severity(Severity.NORMAL)
     def test_create_file_with_empty_filename(self, files_client: FilesClient):
-        request = CreateFileRequestSchema(filename='', upload_file="./testdata/files/image.png")
+        request = CreateFileRequestSchema(upload_file=settings.test_data.image_png_file)
         response = files_client.create_file_api(request)
         response_data = ValidationErrorResponseSchema.model_validate_json(response.text)
 
@@ -73,6 +75,7 @@ class TestFiles:
         assert_create_file_with_empty_directory_response(response_data)
 
         validate_json_schema(response.json(), response_data.model_json_schema())
+
 
     @allure.tag(AllureTag.DELETE_ENTITY)
     @allure.title("Delete file")

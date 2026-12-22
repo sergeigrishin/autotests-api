@@ -1,6 +1,8 @@
 from clients.errors_schema import ValidationErrorSchema, ValidationErrorResponseSchema, InternalErrorResponseSchema
 from tools.assertions.base import assert_equal, assert_length
+from tools.logger import get_logger
 
+logger = get_logger("ERRORS_ASSERTIONS")
 
 def assert_validation_error(actual: ValidationErrorSchema, expected: ValidationErrorSchema):
     """
@@ -10,6 +12,8 @@ def assert_validation_error(actual: ValidationErrorSchema, expected: ValidationE
     :param expected: Ожидаемая ошибка.
     :raises AssertionError: Если значения полей не совпадают.
     """
+    logger.info("Check validation error")
+
     assert_equal(actual.type, expected.type, "type")
     assert_equal(actual.input, expected.input, "input")
     assert_equal(actual.context, expected.context, "context")
@@ -29,6 +33,8 @@ def assert_validation_error_response(
     :param expected: Ожидаемый ответ API.
     :raises AssertionError: Если значения полей не совпадают.
     """
+    logger.info("Check validation error response")
+
     assert_length(actual.details, expected.details, "details")
 
     for index, detail in enumerate(expected.details):
@@ -47,6 +53,8 @@ def assert_internal_error_response(
     :param expected: Ожидаемый ответ API.
     :raises AssertionError: Если значения полей не совпадают.
     """
+    logger.info("Check internal error response")
+
     assert_equal(actual.details, expected.details, "details")
 
 
@@ -57,5 +65,7 @@ def assert_file_not_found_response(actual: InternalErrorResponseSchema):
     :param actual: Фактический ответ.
     :raises AssertionError: Если фактический ответ не соответствует ошибке "File not found"
     """
+    logger.info("Check not found file error response")
+
     expected = InternalErrorResponseSchema(details="File not found")
     assert_internal_error_response(actual, expected)

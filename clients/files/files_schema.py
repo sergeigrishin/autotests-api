@@ -1,6 +1,6 @@
 from tools.fakers import fake
 from pydantic import Field
-
+from pydantic import FilePath
 from pydantic import BaseModel, HttpUrl
 
 
@@ -20,8 +20,7 @@ class CreateFileRequestSchema(BaseModel):
     """
     filename: str = Field(default_factory=fake.first_name)
     directory: str = Field(default='courses')
-    upload_file: str
-
+    upload_file: FilePath
 
 class CreateFileResponseSchema(BaseModel):
     """
