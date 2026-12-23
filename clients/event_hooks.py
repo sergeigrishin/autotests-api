@@ -33,5 +33,5 @@ def log_response_event_hook(response: Response):
     :param response: Объект ответа HTTPX.
     """
     logger.info(
-        f"Got response {response.status_code} {response.reason_phrase} from {response.url}"
+        f"Get response {response.status_code} {response.reason_phrase} from {response.url}"
     )
