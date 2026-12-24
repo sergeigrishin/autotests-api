@@ -6,6 +6,7 @@ import allure
 from tools.routes import APIRoutes
 
 
+
 class AuthenticationClient(APIClient):
     """
     Клиент для работы с /api/v1/authentication
